@@ -196,7 +196,11 @@ useEffect(() => {
 }, []);
 ```
 
+<<<<<<< HEAD
 这将允许当前渲染完成，并调度另一次同步渲染来刷新更新。
+=======
+This will allow the current render to finish and schedule another synchronous render to flush the updates.
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <Pitfall>
 

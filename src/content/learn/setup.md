@@ -17,7 +17,11 @@ TypeScript 是一种为 JavaScript 代码库添加类型定义的流行方式。
 
 ## React 开发者工具 {/*react-developer-tools*/}
 
+<<<<<<< HEAD
 React 开发者工具是一款浏览器扩展，它能够检查 React 组件、编辑 props 和 state，并识别性能问题。在 [这里](learn/react-developer-tools) 了解如何安装它。
+=======
+React Developer Tools is a browser extension that can inspect React components, edit props and state, and identify performance problems. Learn how to install it [here](/learn/react-developer-tools).
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ## React Compiler {/*react-compiler*/}
 
