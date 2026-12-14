@@ -198,7 +198,7 @@ function getSnapshot() {
 }
 ```
 
-接下来，你需要实现 `subscribe` 函数。例如，当 `navigator.onLine` 改变，浏览器触发 `window` 对象的 [`online`](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/online_event) 和 [`offline`](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/offline_event) 事件，然后返回一个清除订阅的函数：
+接下来，你需要实现 `subscribe` 函数。当 `navigator.onLine` 发生变化时，浏览器会在 `window` 对象上触发 [`online`](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/online_event) 或 [`offline`](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/offline_event) 事件。你需要将传入的 `callback` 注册为这两个事件的监听器，然后返回一个用于移除这些监听器的函数：
 
 ```js
 function subscribe(callback) {
