@@ -53,7 +53,7 @@ title: "<textarea>"
 * [`maxLength`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/textarea#maxlength)：数字，表示文本的最大长度。
 * [`minLength`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/textarea#minlength)：数字，表示文本的最小长度。
 * [`name`](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/input#name)：字符串，表示在表单提交时与此输入框关联的名称。
-* `onChange`：一个 [`Event` 处理函数](/reference/react-dom/components/common#event-handler)。对于 [受控文本框](#controlling-a-text-area-with-a-state-variable)，在用户更改输入值时立即触发（例如，对于每个按键）。此行为类似于浏览器 [`input` 事件](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/input_event)。
+* `onChange`：一个 [`Event` 处理函数](/reference/react-dom/components/common#event-handler)。对于可编辑的 [受控文本框](#controlling-a-text-area-with-a-state-variable)，此属性是必需的。当用户更改文本框的值时立即触发（例如，每次按键时）。此行为类似于浏览器 [`input` 事件](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/input_event)。
 * `onChangeCapture`：与 `onChange` 类似，但是是在 [捕获阶段](/learn/responding-to-events#capture-phase-events) 触发。
 * [`onInput`](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/input_event)：一个 [`Event` 处理函数](/reference/react-dom/components/common#event-handler)。在用户更改值时立即触发。由于历史原因，在 React 习惯于使用工作方式类似的 `onChange`。
 * `onInputCapture`：与 `onInput` 类似，但是是在 [捕获阶段](/learn/responding-to-events#capture-phase-events) 触发。
