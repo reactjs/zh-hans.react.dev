@@ -742,9 +742,9 @@ b { display: inline-block; margin-right: 10px; }
 
 <Note>
 
-When exposing an `action` prop from a component, you should `await` it inside the transition.
+在组件上公开 `action` prop 时，你应该在 transition 内 `await` 它。
 
-This allows the `action` callback to be either synchronous or asynchronous without requiring an additional `startTransition` to wrap the `await` in the action.
+这样，`action` 回调既可以是同步的，也可以是异步的，而不需要用额外的 `startTransition` 来包裹 `action` 中的 `await`。
 
 </Note>
 
