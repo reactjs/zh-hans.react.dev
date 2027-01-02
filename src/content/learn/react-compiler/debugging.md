@@ -43,7 +43,7 @@ React Complier 可能导致你的应用出错的一个主要方式是，如果�
 
 ### 编译器构建错误 {/*compiler-build-errors*/}
 
-如果你遇到一个意外中断构建的编译器错误，这很可能是编译器中的一个 bug。请将以下信息报告到 [facebook/react](https://github.com/facebook/react/issues) 仓库：
+如果你遇到一个意外中断构建的编译器错误，这很可能是编译器中的一个 bug。请将以下信息报告到 [react/react](https://github.com/react/react/issues) 仓库：
 - 错误信息
 - 导致错误的代码
 - 你使用的 React 和编译器版本
@@ -81,7 +81,7 @@ function ProblematicComponent() {
 1. **确认不是违反 React 规则的问题** - 使用 ESLint 进行检查
 2. **创建最小的复现代码** - 在一个小示例中隔离问题
 3. **在不使用编译器的情况下测试** - 确认问题仅在编译时出现
-4. **提交一个 [issue](https://github.com/facebook/react/issues/new?template=compiler_bug_report.yml)**：
+4. **提交一个 [issue](https://github.com/react/react/issues/new?template=compiler_bug_report.yml)**：
   - React 和编译器的版本
   - 最小复现代码
   - 预期行为与实际行为

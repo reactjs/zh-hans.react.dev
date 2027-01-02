@@ -42,7 +42,7 @@ description: 今天，我们非常高兴推出 react.dev，React 及其文档的
 **新文档从一开始就使用 Hook 来介绍 React**。新文档分为两个主要部分：
 
 * **[学习 React](/learn)** 是一个自学课程，从头开始介绍 React。
-* **[API 参考](/reference)** 提供了每个 React API 的详细信息和使用示例。
+* **[API 参考](/reference/react)** 提供了每个 React API 的详细信息和使用示例。
 
 让我们更仔细地看看可以从每个部分中找到什么。
 
@@ -462,7 +462,7 @@ export default function PackingList() {
 - 内置 Hook，比如 [`useState`](/reference/react/useState)。
 - 内置组件，比如 [`<Suspense>`](/reference/react/Suspense)。
 - 内置浏览器组件，比如 [`<input>`](/reference/react-dom/components/input)。
-- 面向框架的 API，比如 [`renderToPipeableStream`](/reference/react-dom/server/renderToReadableStream)。
+- 面向框架的 API，比如 [`renderToPipeableStream`](/reference/react-dom/server/renderToPipeableStream)。
 - 其他 React API，比如 [`memo`](/reference/react/memo)。
 
 你会注意到，每个 API 页面至少被分成两个部分：**参考** 和 **用法**。
@@ -607,7 +607,7 @@ button { display: block; margin-top: 10px; }
 
 </Recipes>
 
-一些 API 页面还包括针对常见问题的 [故障排除](/reference/react/useEffect#troubleshooting) 和针对弃用 API 的 [替代方案](/reference/react-dom/findDOMNode#alternatives)。
+一些 API 页面还包括针对常见问题的 [故障排除](/reference/react/useEffect#troubleshooting) 和针对弃用 API 的 [替代方案](https://18.react.dev/reference/react-dom/findDOMNode#alternatives)。
 
 我们希望 API 参考不仅仅是用来查找参数，还可以用来查看任何给定 API 可以做的所有不同事情以及与其他 API 相关联的方法。
 

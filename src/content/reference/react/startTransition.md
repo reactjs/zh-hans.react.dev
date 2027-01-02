@@ -94,7 +94,7 @@ transition 可以让用户界面在慢速设备上保持更新响应。
 
 <Note>
 
-`startTransition` 与 [`useTransition`](/reference/react/useTransition) 非常相似，但它不提供 `isPending` 标志来跟踪一个 Transition 是否正在进行。你可以在 `useTransition` 不可用时调用 `startTransition`。例如，在组件外部（如从数据库中）使用 `startTransition`。
+`startTransition` 与 [`useTransition`](/reference/react/useTransition) 非常相似，但它不提供 `isPending` 标志来跟踪一个 Transition 是否正在进行。该独立函数不与任何组件关联，因此如果传入的函数抛出错误或返回被拒绝的 Promise，React 会通过 [`reportError`](https://developer.mozilla.org/en-US/docs/Web/API/Window/reportError) 报告该错误。你可以在 `useTransition` 不可用时调用 `startTransition`。例如，在组件外部（如从数据库中）使用 `startTransition`。
 
 [在 `useTransition` 页面上了解 Transition 并查看示例](/reference/react/useTransition)。
 

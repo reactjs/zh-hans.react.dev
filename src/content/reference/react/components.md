@@ -17,6 +17,7 @@ React 提供了一些内置的组件，你可以在 JSX 中使用它们。
 * [`<Suspense>`](/reference/react/Suspense) 让你可以在子组件加载时显示后备方案。
 * [`<StrictMode>`](/reference/react/StrictMode) 可以开启一些额外的，仅用于开发环境的检测，帮助你更早地发现 bug。
 * [`<Activity>`](/reference/react/Activity) 让你可以隐藏并恢复其子节点的 UI 和内部状态。
+* [`<ViewTransition>`](/reference/react/ViewTransition) lets you animate a component tree with Transitions and Suspense.
 
 ---
 

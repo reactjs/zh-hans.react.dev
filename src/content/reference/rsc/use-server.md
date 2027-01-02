@@ -100,7 +100,7 @@ async function addToCart(data) {
 
 ## 用法 {/*usage*/}
 
-### 表格中的服务器函数 {/*server-actions-in-forms*/}
+### 表格中的服务器函数 {/*server-functions-in-forms*/}
 
 服务器函数的最常见用法将是调用会更改数据的函数。在浏览器中，[HTML form 元素](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form) 是用户提交变更的传统方法。通过 React 服务器组件，React 在 [表单](/reference/react-dom/components/form) 中首次引入了对服务器函数的一流支持。
 
@@ -139,7 +139,7 @@ export default function App() {
 // requestUsername.js
 'use server';
 
-export default async function requestUsername(formData) {
+export default async function requestUsername(prevState, formData) {
   const username = formData.get('username');
   if (canRequest(username)) {
     // ...
@@ -173,13 +173,13 @@ function UsernameForm() {
 
 请注意，与大多数 Hook 一样，`useActionState` 只能在 <CodeStep step={1}>[客户端代码](/reference/react/use-client)</CodeStep> 中调用。
 
-### 在 `<form>` 之外调用服务器函数 {/*calling-a-server-action-outside-of-form*/}
+### 在 `<form>` 之外调用服务器函数 {/*calling-a-server-function-outside-of-form*/}
 
 Server Action 是暴露的服务器端点，可以在客户端代码的任何位置调用。
 
 在 `<form>` 之外使用服务器函数时请使用 [transition](/reference/react/useTransition)，这允许显示加载指示器、显示 [乐观状态更新](/reference/react/useOptimistic) 和处理意外错误。表单会自动在 Transition 中包装服务器函数。
 
-```js {9-12}
+```js {9-14}
 import incrementLike from './actions';
 import { useState, useTransition } from 'react';
 
@@ -190,14 +190,16 @@ function LikeButton() {
   const onClick = () => {
     startTransition(async () => {
       const currentCount = await incrementLike();
-      setLikeCount(currentCount);
+      startTransition(() => {
+        setLikeCount(currentCount);
+      });
     });
   };
 
   return (
     <>
       <p>点赞数量： {likeCount}</p>
-      <button onClick={onClick} disabled={isPending}>点赞</button>;
+      <button onClick={onClick} disabled={isPending}>点赞</button>
     </>
   );
 }
