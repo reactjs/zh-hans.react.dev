@@ -130,14 +130,10 @@ it('can render and update a counter', async () => {
     ReactDOMClient.createRoot(container).render(<Counter />);
   });
 
-<<<<<<< HEAD
-  // ✅ 在 act() 内触发事件
-=======
   const button = container.querySelector('button');
   const label = container.querySelector('p');
 
-  // ✅ Dispatch the event inside act().
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+  // ✅ 在 act() 内触发事件
   await act(async () => {
     button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });

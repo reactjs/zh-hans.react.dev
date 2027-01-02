@@ -54,11 +54,7 @@ export default function App() {
 
 `useFormStatus` 返回一个包含以下属性的 `status` 对象：
 
-<<<<<<< HEAD
-* `pending`：布尔值。如果为 `true`，则表示父级 `<form>` 正在等待提交；否则为 `false`。
-=======
-* `pending`: A boolean. `true` while the parent `<form>` is submitting an Action or [running a Transition from `onSubmit`](#display-a-pending-state-with-an-onsubmit-handler). Otherwise, `false`.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+* `pending`：布尔值。当父级 `<form>` 正在提交 Action 或 [从 `onSubmit` 运行 Transition](#display-a-pending-state-with-an-onsubmit-handler) 时为 `true`；否则为 `false`。
 
 * `data`：实现了 [`FormData interface`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) 的对象，包含父级 `<form>` 正在提交的数据；如果没有进行提交或没有父级 `<form>`，它将为 `null`。
 
@@ -76,13 +72,8 @@ export default function App() {
 
 ## 用法 {/*usage*/}
 
-<<<<<<< HEAD
-### 在表单提交期间显示待定状态 {/*display-a-pending-state-during-form-submission*/}
+### 使用 `action` prop 显示待定状态 {/*display-a-pending-state-during-form-submission*/}
 可以在 `<form>` 中渲染的子组件中调用 `useFormStatus` Hook，并读取返回的 `pending` 属性，以在表单提交期间显示待定状态。
-=======
-### Display a pending state with an `action` prop {/*display-a-pending-state-during-form-submission*/}
-To display a pending state while a form is submitting, you can call the `useFormStatus` Hook in a component rendered in a `<form>` and read the `pending` property returned.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 下面的示例使用 `pending` 属性指示表单正在提交。
 

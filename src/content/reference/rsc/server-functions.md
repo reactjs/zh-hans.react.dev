@@ -159,11 +159,7 @@ function UpdateName() {
 
 This allows you to access the `isPending` state of the Server Function by wrapping it in an Action on the client.
 
-<<<<<<< HEAD
-For more, see the docs for [Calling a Server Function outside of `<form>`](#calling-a-server-function-outside-of-form)
-=======
 For more, see the docs for [Calling a Server Function outside of `<form>`](/reference/rsc/use-server#calling-a-server-function-outside-of-form).
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ### Passing a Server Function to the `<form>` `action` prop {/*using-server-functions-with-form-actions*/}
 

@@ -100,13 +100,8 @@ async function Page({page}) {
 ```js
 // bundle.js
 function Note({id}) {
-<<<<<<< HEAD
-  const [note, setNote] = useState('');
-  // 注意: 在第一次渲染 **之后** 加载。
-=======
   const [note, setNote] = useState(null);
-  // NOTE: loads *after* first render.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+  // 注意: 在第一次渲染 **之后** 加载。
   useEffect(() => {
     fetch(`/api/notes/${id}`).then(data => {
       setNote(data.note);
@@ -188,9 +183,6 @@ async function Author({id}) {
 
 可以通过重新请求服务器来使服务器组件动态化，重新请求时，它们可以访问数据并重新渲染。这种新的应用结构将以服务器为中心多页应用的「请求/响应」心智模型和以客户端为中心单页应用的无缝交互性的优点融合在一起，给你提供两全其美的体验。
 
-<<<<<<< HEAD
-### 给服务器组件添加交互性 {/*adding-interactivity-to-server-components*/}
-=======
 ### Rendering a context provider in a Server Component {/*rendering-a-context-provider-in-a-server-component*/}
 
 Server Components cannot create context, but they can render a context provider imported from a Client Component module.
@@ -224,8 +216,7 @@ export async function Layout({ children }) {
 
 Client Components rendered inside this provider can read its value with [`use`](/reference/react/use) or [`useContext`](/reference/react/useContext).
 
-### Adding interactivity to Server Components {/*adding-interactivity-to-server-components*/}
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+### 给服务器组件添加交互性 {/*adding-interactivity-to-server-components*/}
 
 由于服务器组件不会发给浏览器，所以它们不能使用交互的 API，例如 `useState`。要给服务器组件添加交互性，你可以使用 `"use client"` 指令把他们和客户端组件组合在一起。
 

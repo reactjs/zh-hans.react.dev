@@ -23,35 +23,19 @@ title: <Suspense>
 
 ### `<Suspense>` {/*suspense*/}
 
-<<<<<<< HEAD
 #### 参数 {/*props*/}
 * `children`：真正的 UI 渲染内容。如果 `children` 在渲染中被挂起，Suspense 边界将会渲染 `fallback`。
 * `fallback`：真正的 UI 未渲染完成时代替其渲染的备用 UI，它可以是任何有效的 React 节点。后备方案通常是一个轻量的占位符，例如表示加载中的图标或者骨架屏。当 `children` 被挂起时，Suspense 将自动切换至渲染 `fallback`；当数据准备好时，又会自动切换至渲染 `children`。如果 `fallback` 在渲染中被挂起，那么将自动激活最近的 Suspense 边界。
-=======
-#### Props {/*props*/}
-* `children`: The actual UI you intend to render. If `children` suspends while rendering, the Suspense boundary will switch to rendering `fallback`.
-* `fallback`: An alternate UI to render in place of the actual UI if it has not finished loading. Any valid React node is accepted, though in practice, a fallback is a lightweight placeholder view, such as a loading spinner or skeleton. Suspense will automatically switch to `fallback` when `children` suspends, and back to `children` when the data is ready. If `fallback` suspends while rendering, it will activate the closest parent Suspense boundary.
 * <ExperimentalBadge /> **optional** `defer`: A boolean. When `true`, React may show the `fallback` first and render or stream `children` later, even when nothing in them suspends. Use it for content that is expensive to render. Defaults to `false`.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 #### 注意 {/*caveats*/}
 
-<<<<<<< HEAD
+- Suspense does not detect when data is fetched inside an Effect or event handler. It only activates in the [cases listed below.](#what-activates-a-suspense-boundary)
 - 在组件首次挂载前，如果组件被挂起，那么 React 将不会保留其任何状态。当组件完成加载后，React 将从头开始重新尝试渲染被挂起的组件树。
 - 如果 Suspense 正在展示 React 组件树中的内容，那么当再次被挂起时，除非导致此处更新是由 [`startTransition`](/reference/react/startTransition) 或 [`useDeferredValue`](/reference/react/useDeferredValue) 引起，否则 Suspense 将展示 `fallback`。
+- React reveals suspended content at most once every 300ms, measured from the last reveal. Boundaries that become ready within that window are [revealed together](/blog/2025/10/01/react-19-2#batching-suspense-boundaries-for-ssr) rather than one at a time.
 - 如果 React 需要隐藏被再次挂起的可见内容，它将清理内容树中的 [layout Effect](/reference/react/useLayoutEffect)。当内容可以被再次展示时，React 将重新触发 layout Effect。这确保了测量 DOM 布局的 Effect 不会在内容不可见时运行。
 - React 带有内置优化，例如 **流式服务器渲染（Streaming Server Rendering）** 和 **Selective Hydration**，它们已经与 Suspense 集成。参见 [架构概述](https://github.com/reactwg/react-18/discussions/37) 并观看 [技术讲座](https://www.youtube.com/watch?v=pj5N-Khihgc) 以了解更多。
-
----
-
-## 用法 {/*usage*/}
-=======
-- Suspense does not detect when data is fetched inside an Effect or event handler. It only activates in the [cases listed below.](#what-activates-a-suspense-boundary)
-- React does not preserve any state for renders that got suspended before they were able to mount for the first time. When the component has loaded, React will retry rendering the suspended tree from scratch.
-- If Suspense was displaying content for the tree, but then it suspended again, the `fallback` will be shown again unless the update causing it was caused by [`startTransition`](/reference/react/startTransition) or [`useDeferredValue`](/reference/react/useDeferredValue).
-- React reveals suspended content at most once every 300ms, measured from the last reveal. Boundaries that become ready within that window are [revealed together](/blog/2025/10/01/react-19-2#batching-suspense-boundaries-for-ssr) rather than one at a time.
-- If React needs to hide the already visible content because it suspended again, it will clean up [layout Effects](/reference/react/useLayoutEffect) in the content tree. When the content is ready to be shown again, React will fire the layout Effects again. This ensures that Effects measuring the DOM layout don't try to do this while the content is hidden.
-- React includes under-the-hood optimizations like *Streaming Server Rendering* and *Selective Hydration* that are integrated with Suspense. Read [an architectural overview](https://github.com/reactwg/react-18/discussions/37) and watch [a technical talk](https://www.youtube.com/watch?v=pj5N-Khihgc) to learn more.
 
 ---
 
@@ -79,8 +63,7 @@ Without a framework, you can read a Promise with `use` directly, as long as the 
 
 ---
 
-## Usage {/*usage*/}
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+## 用法 {/*usage*/}
 
 ### 当内容正在加载时显示后备方案 {/*displaying-a-fallback-while-content-is-loading*/}
 
@@ -249,19 +232,6 @@ async function getAlbums() {
 
 By contrast, code that fetches data outside of `use`, such as inside an Effect, does not activate the boundary:
 
-<<<<<<< HEAD
-**只有启用了 Suspense 的数据源才会激活 Suspense 组件**，它们包括：
-
-- 支持 Suspense 的框架如 [Relay](https://relay.dev/docs/guided-tour/rendering/loading-states/) 和 [Next.js](https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming#streaming-with-suspense)。
-- 使用 [`lazy`](/reference/react/lazy) 懒加载组件代码。
-- 使用 [`use`](/reference/react/use) 读取缓存的 Promise 值。
-
-Suspense **无法** 检测在 Effect 或事件处理程序中获取数据的情况。
-
-在上面的 `Albums` 组件中，正确的数据加载方法取决于你使用的框架。如果你使用了支持 Suspense 的框架，你会在其数据获取文档中找到详细信息。
-
-目前尚不支持在不使用固定框架的情况下进行启用 Suspense 的数据获取。实现支持 Suspense 数据源的要求是不稳定的，也没有文档。React 将在未来的版本中发布官方 API，用于与 Suspense 集成数据源。
-=======
 <Sandpack>
 
 ```js src/App.js hidden
@@ -303,7 +273,6 @@ export default function ArtistPage({ artist }) {
     </>
   );
 }
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 function Loading() {
   return <h2>🌀 Loading...</h2>;
@@ -2293,21 +2262,12 @@ main {
 
 ### 在导航时重置 Suspense 边界 {/*resetting-suspense-boundaries-on-navigation*/}
 
-<<<<<<< HEAD
-在 Transition 发生时，React 将避免隐藏已经显示的内容。但是，如果你导航到具有不同参数的路由，你可能想告诉 React 它是 **不同** 的内容。你可以用 `key` 表示这一点：
-=======
-During a Transition, React avoids hiding already revealed content. However, when you navigate to *different* content, such as another user's profile, you'll want the boundary to show the fallback instead of the previous content. You can express this with a `key`:
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+在 Transition 发生时，React 将避免隐藏已经显示的内容。但是，当你导航到 **不同** 的内容（例如另一个用户的个人资料）时，你会希望边界显示后备方案而不是之前的内容。你可以用 `key` 表示这一点：
 
 ```js
 <ProfilePage key={queryParams.id} />
 ```
 
-<<<<<<< HEAD
-想想在用户的个人资料页面中导航，然后暂停了。如果更新被包装在 Transition 中，它将不会触发已经可见内容的后备方案。这是预期的行为。
-
-然而，现在想象一下你在两个不同的用户资料之间导航。在这种情况下，显示后备方案是有意义的。例如，一个用户的时间线是与另一个用户的时间线是 **不同的内容**。通过指定一个 `key`，你可以确保 React 将不同用户的个人资料视为不同的组件，并在导航期间重置 Suspense 边界。集成 Suspense 的路由应该自动执行此操作。
-=======
 With a different `key`, React treats the profiles as different content and resets the Suspense boundary during navigation. The `key` can go on the boundary itself or on a component above it. Suspense-integrated routers should do this automatically.
 
 In the example below, opening the profile page loads the first profile. Pressing "Bob" navigates to a different profile, and the `key` resets the boundary, so the fallback shows instead of the previous user's bio. Try removing the `key`: the previous bio stays visible while the next one loads:
@@ -2394,7 +2354,6 @@ button {
 ```
 
 </Sandpack>
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ---
 
@@ -2423,9 +2382,6 @@ function Chat() {
 
 ---
 
-<<<<<<< HEAD
-## 故障排除 {/*troubleshooting*/}
-=======
 ### Providing a fallback for browser-only content {/*providing-a-fallback-for-browser-only-content*/}
 
 A Suspense boundary can provide a fallback for a browser-only component. Wrap the component in `<Suspense>` and call [`use(browser())`](/reference/react/use#use-browser) inside it.
@@ -3473,8 +3429,7 @@ hr {
 
 ---
 
-## Troubleshooting {/*troubleshooting*/}
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+## 故障排除 {/*troubleshooting*/}
 
 ### 如何阻止 UI 在更新期间被后备方案替换 {/*preventing-unwanted-fallbacks*/}
 

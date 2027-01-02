@@ -5,11 +5,7 @@ titleForTitleTag: "'use server' 指示符"
 
 <RSC>
 
-<<<<<<< HEAD
 `'use server'` 用于 [React 服务器组件](/reference/rsc/server-components)。
-=======
-`'use server'` is for use with [React Server Components](/reference/rsc/server-components).
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 </RSC>
 
@@ -202,13 +198,8 @@ function LikeButton() {
 
   return (
     <>
-<<<<<<< HEAD
       <p>点赞数量： {likeCount}</p>
-      <button onClick={onClick} disabled={isPending}>点赞</button>;
-=======
-      <p>Total Likes: {likeCount}</p>
-      <button onClick={onClick} disabled={isPending}>Like</button>
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+      <button onClick={onClick} disabled={isPending}>点赞</button>
     </>
   );
 }

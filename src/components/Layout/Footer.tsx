@@ -99,13 +99,8 @@ export function Footer() {
           <FooterLink href="/community" isHeader={true}>
             社区
           </FooterLink>
-<<<<<<< HEAD
-          <FooterLink href="https://github.com/facebook/react/blob/main/CODE_OF_CONDUCT.md">
-            行为准则
-=======
           <FooterLink href="https://github.com/react/react/blob/main/CODE_OF_CONDUCT.md">
-            Code of Conduct
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+            行为准则
           </FooterLink>
           <FooterLink href="/community/team">团队</FooterLink>
           <FooterLink href="/community/docs-contributors">
@@ -117,19 +112,11 @@ export function Footer() {
           <FooterLink isHeader={true}>了解更多</FooterLink>
           <FooterLink href="/blog">博客</FooterLink>
           <FooterLink href="https://reactnative.dev/">React Native</FooterLink>
-<<<<<<< HEAD
-          <FooterLink href="https://opensource.facebook.com/legal/privacy">
+          <FooterLink href="https://lfprojects.org/policies/privacy-policy/">
             隐私政策
           </FooterLink>
-          <FooterLink href="https://opensource.fb.com/legal/terms/">
-            条款
-=======
-          <FooterLink href="https://lfprojects.org/policies/privacy-policy/">
-            Privacy
-          </FooterLink>
           <FooterLink href="https://lfprojects.org/policies/terms-of-use/">
-            Terms
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+            条款
           </FooterLink>
           <FooterLink href="https://lfprojects.org/policies/">
             Policies

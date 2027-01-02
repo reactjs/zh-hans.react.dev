@@ -746,9 +746,9 @@ b { display: inline-block; margin-right: 10px; }
 
 <Note>
 
-When exposing an `action` prop from a component, you should `await` it inside the transition.
+在组件上公开 `action` prop 时，你应该在 transition 内 `await` 它。
 
-This allows the `action` callback to be either synchronous or asynchronous without requiring an additional `startTransition` to wrap the `await` in the action.
+这样，`action` 回调既可以是同步的，也可以是异步的，而不需要用额外的 `startTransition` 来包裹 `action` 中的 `await`。
 
 </Note>
 
@@ -1567,11 +1567,7 @@ main {
 
 ### 使用错误边界向用户显示错误 {/*displaying-an-error-to-users-with-error-boundary*/}
 
-<<<<<<< HEAD
-如果传递给 `startTransition` 的函数抛出错误，可以通过[错误边界（error boundary）](/reference/react/Component#catching-rendering-errors-with-an-error-boundary) 向用户显示错误。要使用错误边界，请将调用 `useTransition` 的组件包裹在错误边界中。当传递给 `startTransition` 的函数报错时，错误边界的备用 UI 将会显示。
-=======
-If a function passed to `startTransition` throws an error or returns a rejected Promise, you can display an error to your user with an [error boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). To use an error boundary, wrap the component where you are calling the `useTransition` in an error boundary. Once the function passed to `startTransition` errors, the fallback for the error boundary will be displayed.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+如果传递给 `startTransition` 的函数抛出错误或返回被拒绝的 Promise，可以通过[错误边界（error boundary）](/reference/react/Component#catching-rendering-errors-with-an-error-boundary) 向用户显示错误。要使用错误边界，请将调用 `useTransition` 的组件包裹在错误边界中。当传递给 `startTransition` 的函数报错时，错误边界的备用 UI 将会显示。
 
 <Sandpack>
 
@@ -1688,11 +1684,7 @@ startTransition(() => {
 });
 ```
 
-<<<<<<< HEAD
-传递给 `startTransition` 的函数必须是同步的。你不能像这样将更新标记为 transition：
-=======
-The function you pass to `startTransition` can be synchronous or asynchronous. However, updates scheduled in a `setTimeout` callback aren't marked as Transitions:
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+传递给 `startTransition` 的函数可以是同步的或异步的。但是，在 `setTimeout` 回调中调度的更新不会被标记为 Transition：
 
 ```js
 startTransition(() => {
@@ -1746,15 +1738,7 @@ startTransition(async () => {
 
 ### 我想在组件外部调用 `useTransition` {/*i-want-to-call-usetransition-from-outside-a-component*/}
 
-<<<<<<< HEAD
-`useTransition` 是一个 Hook，因此不能在组件外部调用。请使用独立的 [`startTransition`](/reference/react/startTransition) 方法。它们的工作方式相同，但不提供 `isPending` 标记。
-=======
-You can't call `useTransition` outside a component because it's a Hook. In this
-case, the standalone [`startTransition`](/reference/react/startTransition)
-function can mark state updates as Transitions. It does not provide the
-`isPending` flag. Because the standalone function is not associated with a
-component, an Error Boundary cannot handle errors from its Transition.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+`useTransition` 是一个 Hook，因此不能在组件外部调用。请使用独立的 [`startTransition`](/reference/react/startTransition) 方法。它们的工作方式相同，但不提供 `isPending` 标记。由于该独立函数不与任何组件关联，错误边界无法处理其 Transition 中的错误。
 
 ---
 

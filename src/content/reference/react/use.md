@@ -4,11 +4,7 @@ title: use
 
 <Intro>
 
-<<<<<<< HEAD
-`use` 是一个 React API，它可以让你读取类似于 [Promise](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise) 或 [context](/learn/passing-data-deeply-with-context) 的资源的值。
-=======
-`use` is a React API that lets you read a resource during rendering, such as a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) or [context](/learn/passing-data-deeply-with-context).
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+`use` 是一个 React API，它可以让你在渲染期间读取类似于 [Promise](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise) 或 [context](/learn/passing-data-deeply-with-context) 的资源。
 
 ```js
 const value = use(resource);
@@ -24,11 +20,7 @@ const value = use(resource);
 
 ### `use(context)` {/*use-context*/}
 
-<<<<<<< HEAD
-在组件中调用 `use` 以读取类似于 [Promise](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise) 或 [context](/learn/passing-data-deeply-with-context) 的资源的值。
-=======
 Call `use` with a [context](/learn/passing-data-deeply-with-context) to read its value. Unlike [`useContext`](/reference/react/useContext), `use` can be called within loops and conditional statements like `if`.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ```js
 import { use } from 'react';
@@ -38,31 +30,6 @@ function Button() {
   // ...
 ```
 
-<<<<<<< HEAD
-与 React Hook 不同的是，可以在循环和条件语句（如 `if`）中调用 `use`。但需要注意的是，调用 `use` 的函数仍然必须是一个组件或 Hook。
-
-当使用 Promise 调用 `use` API 时，它会与 [`Suspense`](/reference/react/Suspense) 和 [错误边界](/reference/react/Component#catching-rendering-errors-with-an-error-boundary) 集成。当传递给 `use` 的 Promise 处于 pending 时，调用 `use` 的组件也会 **挂起**。如果调用 `use` 的组件被包装在 Suspense 边界内，将显示后备 UI。一旦 Promise 被解决，Suspense 后备方案将被使用 `use` API 返回的数据替换。如果传递给 `use` 的 Promise 被拒绝，将显示最近错误边界的后备 UI。
-
-[参见下方更多示例](#usage)。
-
-#### 参数 {/*parameters*/}
-
-* `resource`：想要从中读取值的数据源。资源可以是 [Promise](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise) 或 [context](/learn/passing-data-deeply-with-context)。
-
-#### 返回值 {/*returns*/}
-
-`use` API 返回从资源中读取的值，类似于 fullfilled [Promise](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise) 或 [context](/learn/passing-data-deeply-with-context)。
-
-#### 注意 {/*caveats*/}
-
-* `use` API 必须在组件或 Hook 内部调用。
-* 在 [服务器组件](/reference/rsc/server-components) 中获取数据时，应优先使用 `async` 和 `await` 而不是 `use`。`async` 和 `await` 会从调用 `await` 的点开始渲染，而 `use` 会在数据获取到后重新渲染组件。
-* 在 [服务器组件](/reference/rsc/server-components) 中创建 Promise 并将其传递给 [客户端组件](/reference/rsc/use-client) 优于在客户端组件中创建 Promise。在客户端组件中创建的 Promise 每次渲染都会重新创建。从服务器组件传递到客户端组件的 Promise 在重新渲染时保持稳定。[请参阅此示例](#streaming-data-from-server-to-client)。
-
----
-
-## 用法 {/*usage*/}
-=======
 [See more examples below.](#usage-context)
 
 #### Parameters {/*context-parameters*/}
@@ -147,15 +114,10 @@ During server rendering, the component calling `use(browser())` suspends and Rea
 ---
 
 ## Usage (Context) {/*usage-context*/}
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ### 使用 `use` 读取 context {/*reading-context-with-use*/}
 
-<<<<<<< HEAD
-当 [context](/learn/passing-data-deeply-with-context) 被传递给 `use` 时，它的工作方式类似于[`useContext`](/reference/react/useContext)。而 `useContext` 必须在组件的顶层调用，`use` 可以在条件语句如 `if` 和循环如 `for` 内调用。相比之下，`use` 比 `useContext`更加灵活。
-=======
-When a [context](/learn/passing-data-deeply-with-context) is passed to `use`, it works similarly to [`useContext`](/reference/react/useContext). While `useContext` must be called at the top level of your component, `use` can be called inside conditionals like `if` and loops like `for`.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+当 [context](/learn/passing-data-deeply-with-context) 被传递给 `use` 时，它的工作方式类似于[`useContext`](/reference/react/useContext)。而 `useContext` 必须在组件的顶层调用，`use` 可以在条件语句如 `if` 和循环如 `for` 内调用。
 
 ```js [[2, 4, "theme"], [1, 4, "ThemeContext"]]
 import { use } from 'react';
@@ -292,15 +254,9 @@ function Button({ show, children }) {
 
 </Sandpack>
 
-<<<<<<< HEAD
-### 将数据从服务器流式传递给客户端 {/*streaming-data-from-server-to-client*/}
-
-数据可以通过将 Promise 作为 prop 从 <CodeStep step={1}>服务器组件</CodeStep> 传递到 <CodeStep step={2}>客户端组件</CodeStep> 以从服务器流式传输到客户端。
-=======
 ### Reading a Promise from context {/*reading-a-promise-from-context*/}
 
 To share asynchronous data without prop drilling, set a Promise as a context value, then read it with `use(context)` and resolve it with `use(promise)`:
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ```js
 import { use } from 'react';
@@ -1106,11 +1062,7 @@ export default function App() {
 }
 ```
 
-<<<<<<< HEAD
-<CodeStep step={2}>客户端组件</CodeStep>将<CodeStep step={4}> 从 prop 中接收到的 Promise </CodeStep> 传递给 <CodeStep step={5}>`use`</CodeStep> API。这允许 <CodeStep step={2}>客户端组件</CodeStep> 从最初由服务器组件创建的 <CodeStep step={4}>Promise</CodeStep> 中读取值。
-=======
-The Client Component then takes the Promise it received as a prop and passes it to the `use` API. This allows the Client Component to read the value from the Promise that was initially created by the Server Component.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+客户端组件将 从 prop 中接收到的 Promise  传递给 `use` API。这允许 客户端组件 从最初由服务器组件创建的 Promise 中读取值。
 
 ```js
 // message.js
@@ -1123,11 +1075,7 @@ export function Message({ messagePromise }) {
   return <p>Here is the message: {messageContent}</p>;
 }
 ```
-<<<<<<< HEAD
-由于 <CodeStep step={2}>`Message`</CodeStep> 被包裹在 <CodeStep step={3}>[`Suspense`](/reference/react/Suspense)</CodeStep> 中，所以在 Promise 解决之前将显示后备方案。当 Promise 被解决后，<CodeStep step={5}>`use`</CodeStep> API 将读取值，然后 <CodeStep step={2}>`Message`</CodeStep> 组件将替换 Suspense 后备方案。
-=======
-Because `Message` is wrapped in a [Suspense](/reference/react/Suspense) boundary, the fallback will be displayed until the Promise is resolved. When the Promise is resolved, the value will be read by the `use` API and the `Message` component will replace the Suspense fallback.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+由于 `Message` 被包裹在 [`Suspense`](/reference/react/Suspense) 中，所以在 Promise 解决之前将显示后备方案。当 Promise 被解决后，`use` API 将读取值，然后 `Message` 组件将替换 Suspense 后备方案。
 
 <Sandpack>
 
@@ -1194,27 +1142,13 @@ root.render(
 
 </Sandpack>
 
-<<<<<<< HEAD
-<Note>
-
-将来自服务器组件的 Promise 传递至客户端组件时，其解析值必须可序列化以在服务器和客户端之间传递。像函数这样的数据类型不可序列化，不能成为这种 Promise 的解析值。
-
-</Note>
-
-
-=======
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 <DeepDive>
 
 #### 应该在服务器组件还是客户端组件解析 Promise？ {/*resolve-promise-in-server-or-client-component*/}
 
-<<<<<<< HEAD
-Promise 可以从服务器组件传递至客户端组件，并且可以在客户端组件中使用 `use` API 解析它。也可以在服务器组件中使用 `await` 解析 Promise，并将所需的数据作为 prop 传递给客户端组件。
-=======
 If you have a Promise, at some point you need to unwrap it to read its value. You unwrap it with `await` in a Server Component, and with `use` in a Client Component.
 
 Usually, the simplest option is to `await` the Promise where you create it. The Server Component suspends until the data is ready, and everything below it waits too:
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ```js
 // Server Component
@@ -1224,26 +1158,6 @@ export default async function App() {
 }
 ```
 
-<<<<<<< HEAD
-但是在 [服务器组件](/reference/rsc/server-components) 中使用 `await` 会在 `await` 执行完成前阻塞渲染。而将 Promise 从服务器组件传递到客户端组件可以防止 Promise 阻塞服务器组件渲染。
-
-</DeepDive>
-
-### 处理 rejected Promise {/*dealing-with-rejected-promises*/}
-
-在某些情况下，传递给 `use` 的 Promise 可能会被拒绝（rejected）。可以通过以下方式处理 rejected Promise：
-
-1. [使用错误边界向用户显示错误信息](#displaying-an-error-to-users-with-error-boundary)。
-2. [使用 `Promise.catch` 提供替代值](#providing-an-alternative-value-with-promise-catch)。
-
-<Pitfall>
-不能在 try-catch 块中调用 `use`。可以选择将组件 [包装在错误边界中](#displaying-an-error-to-users-with-error-boundary)，或者 [使用 Promise `.catch` 方法提供替代值给 `use`](#providing-an-alternative-value-with-promise-catch)。
-</Pitfall>
-
-#### 使用错误边界将错误展示给用户 {/*displaying-an-error-to-users-with-error-boundary*/}
-
-如果希望在 Promise 被拒绝（rejected）时向用户显示错误信息，可以使用 [错误边界](/reference/react/Component#catching-rendering-errors-with-an-error-boundary)。如果需要使用错误边界，请将调用 `use` API 的组件包装在错误边界中。如果传递给 `use` 的 Promise 被拒绝（rejected），将显示错误边界的后备方案。
-=======
 However, you don't have to unwrap it right away. You can pass the Promise down as a prop, and unwrap it deeper in the tree. The component that reads the Promise still suspends, but only that part of the tree waits for the data. Wrap that component in a [`<Suspense>`](/reference/react/Suspense) boundary to show a fallback while the rest of the page renders immediately.
 
 For example, a deeper Server Component can `await` the Promise it receives:
@@ -1295,7 +1209,6 @@ See [Revealing content together at once](/reference/react/Suspense#revealing-con
 If the Promise passed to `use` is rejected, the error propagates to the nearest [Error Boundary](/reference/react/Component#catching-rendering-errors-with-an-error-boundary). Wrap the component that calls `use` in an Error Boundary to display a fallback when the Promise is rejected.
 
 In the example below, `fetchData` rejects on the first attempt and succeeds on retry. The Error Boundary catches the rejection and shows a fallback with a "Try again" button.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 <Sandpack>
 
@@ -1367,24 +1280,6 @@ export function refetchData(url) {
   return fetchData(url);
 }
 
-<<<<<<< HEAD
-```js src/index.js hidden
-import React, { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './styles.css';
-
-// TODO: 更新此处示例
-// 以使用 Codesandbox 服务器组件
-// demo 环境，一旦其被创建
-import App from './App';
-
-const root = createRoot(document.getElementById('root'));
-root.render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
-=======
 async function getData(url) {
   // Add a fake delay to make the loading state visible.
   await new Promise(resolve => setTimeout(resolve, 1000));
@@ -1414,7 +1309,6 @@ async function getData(url) {
   }
   throw new Error('Not implemented');
 }
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 ```
 
 ```json package.json hidden
@@ -1430,15 +1324,9 @@ async function getData(url) {
 ```
 </Sandpack>
 
-<<<<<<< HEAD
-#### 使用 `Promise.catch` 提供替代值 {/*providing-an-alternative-value-with-promise-catch*/}
-
-如果希望在传递给 `use` 的 Promise 被拒绝（rejected）时提供替代值，可以使用 Promise 的 <CodeStep step={1}>[`catch`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)</CodeStep> 方法。
-=======
 ---
 
 ## Usage (Browser) {/*usage-browser*/}
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ### Rendering a component only in the browser {/*rendering-a-component-only-in-the-browser*/}
 
@@ -1489,9 +1377,6 @@ export default function App() {
 }
 ```
 
-<<<<<<< HEAD
-要使用 Promise 的 <CodeStep step={1}>`catch`</CodeStep> 方法，请在 Promise 对象上调用 <CodeStep step={1}>`catch`</CodeStep>。<CodeStep step={1}>`catch`</CodeStep> 接受一个参数：一个接受错误消息作为参数的函数。由传递给 <CodeStep step={1}>`catch`</CodeStep> 的函数 <CodeStep step={2}>返回</CodeStep> 的任何内容都将视为 Promise 的解决值。
-=======
 ```js src/Document.js hidden
 import App from './App.js';
 
@@ -1592,7 +1477,6 @@ iframe {
 </Sandpack>
 
 During server rendering, `use(browser())` suspends the component and React includes the closest Suspense boundary's fallback in the HTML. In the browser, `use(browser())` returns `undefined` and the saved draft renders normally.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ---
 
@@ -1600,26 +1484,6 @@ During server rendering, `use(browser())` suspends the component and React inclu
 
 ### I'm getting an error: "Suspense Exception: This is not a real error!" {/*suspense-exception-error*/}
 
-<<<<<<< HEAD
-你要么是在 React 组件或 Hook 函数之外调用了 `use`，或者在 try-catch 块中调用了 `use`。如果你在 try-catch 块中调用 `use`，请将组件包裹在错误边界中，或者使用 Promise 的 `catch` 方法来捕获错误并提供给替代值。[参见这些示例](#dealing-with-rejected-promises)。
-
-如果在 React 组件或 Hook 函数之外调用 `use`，请将 `use` 调用移至 React 组件或 Hook 函数中。
-
-```jsx
-function MessageComponent({messagePromise}) {
-  function download() {
-    // ❌ 调用 `use` 的函数不是组件或者 Hook
-    const message = use(messagePromise);
-    // ...
-```
-
-相反，请在任何组件封闭区域之外调用 `use`，而调用 `use` 的函数本身应为组件或 Hook。
-
-```jsx
-function MessageComponent({messagePromise}) {
-  // ✅ `use` 正在组件内被调用
-  const message = use(messagePromise);
-=======
 You are calling `use` inside a try-catch block. `use` throws internally to integrate with Suspense, so it cannot be wrapped in try-catch. Instead, wrap the component that calls `use` in an [Error Boundary](#displaying-an-error-with-an-error-boundary) to handle errors.
 
 ```jsx
@@ -1630,7 +1494,6 @@ function Albums({ albumsPromise }) {
   } catch (e) {
     return <p>Error</p>;
   }
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
   // ...
 ```
 
